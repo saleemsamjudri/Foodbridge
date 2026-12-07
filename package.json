@@ -1,0 +1,15 @@
+{
+  "name": "foodbridge",
+  "version": "1.0.0",
+  "description": "FoodBridge - Good Food. Shared Hope. Less Waste. Full-stack food donation and redistribution platform.",
+  "scripts": {
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"green,blue\" \"npm start --prefix server\" \"npm run dev --prefix client\"",
+    "start": "concurrently -n \"SERVER,CLIENT\" -c \"green,blue\" \"npm start --prefix server\" \"npm run dev --prefix client\"",
+    "server": "npm start --prefix server",
+    "client": "npm run dev --prefix client",
+    "test:workflow": "node server/utils/testWorkflow.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

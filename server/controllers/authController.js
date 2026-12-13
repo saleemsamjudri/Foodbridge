@@ -73,7 +73,7 @@ export const register = async (req, res, next) => {
 
     // Hash password with bcrypt
     const salt = await bcrypt.genSalt(10);
-    const password_hash = await bcrypt.hash(password, salt);
+  const password_hash = await bcrypt.hash(password, salt);  
 
     // Initial account status
     // Donors can start immediately as verified; NGOs require verification to request food

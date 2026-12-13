@@ -335,9 +335,10 @@ const saveFallbackData = (data) => {
     fs.writeFileSync(DB_FILE_PATH, JSON.stringify(data, null, 2), 'utf-8');
   } catch (err) {
     console.error('Error saving fallback DB:', err.message);
+    throw err;
   }
 };
-throw err;
+
 // Initialize DB connection
 export const initDatabase = async () => {
   try {
@@ -605,7 +606,7 @@ const executeFallbackQuery = (sql, params = []) => {
       const newDonation = {
         id: newId,
         donor_id: params[0],
-        title: params[1],
+        title: params[1saveFallbackData],
         description: params[2],
         category: params[3],
         quantity: Number(params[4]),
@@ -622,7 +623,7 @@ const executeFallbackQuery = (sql, params = []) => {
         updated_at: new Date().toISOString().replace('T', ' ').substring(0, 19)
       };
       db.donations.push(newDonation);
-      saveFallbackData(db);
+      (db);
       return { insertId: newId, affectedRows: 1 };
     }
 

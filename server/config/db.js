@@ -337,7 +337,7 @@ const saveFallbackData = (data) => {
     console.error('Error saving fallback DB:', err.message);
   }
 };
-
+throw err;
 // Initialize DB connection
 export const initDatabase = async () => {
   try {

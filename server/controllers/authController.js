@@ -180,9 +180,8 @@ export const login = async (req, res, next) => {
         message: 'Your account has been suspended by administration. Please contact support.'
       });
     }
-
-    // Verify password with bcrypt
-    const isMatch = await bcrypt.compare(password, user.password_hash);
+// Verify password with bcrypt
+const isMatch = await bcrypt.compare(password, user.password_hash);
     if (!isMatch) {
       return res.status(401).json({
         success: false,

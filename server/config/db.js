@@ -606,7 +606,7 @@ const executeFallbackQuery = (sql, params = []) => {
       const newDonation = {
         id: newId,
         donor_id: params[0],
-        title: params[1saveFallbackData],
+        title: params[1],
         description: params[2],
         category: params[3],
         quantity: Number(params[4]),
@@ -623,7 +623,7 @@ const executeFallbackQuery = (sql, params = []) => {
         updated_at: new Date().toISOString().replace('T', ' ').substring(0, 19)
       };
       db.donations.push(newDonation);
-      (db);
+      saveFallbackData(db);
       return { insertId: newId, affectedRows: 1 };
     }
 
